@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treasury | Evening gowns to buy or rent</title>
+  <meta name="description" content="Evening gowns to buy or rent, fitted with you at Treasury by Mihlali Ndamase in Sandton.">
+  <!-- Remove this line at launch, once the photos and prices are approved. It keeps the store out of search results. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FBF6F0">
+  <link rel="icon" type="image/svg+xml" href="/assets/treasury-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&family=Libre+Caslon+Text:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/controls.css">
+  <link rel="stylesheet" href="/css/overlays.css">
+  <link rel="stylesheet" href="/css/rail.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/details.css">
+  <link rel="stylesheet" href="/css/owner.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/motion.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <!-- Hidden by base.css. It only shows when this file is opened directly instead of through the store's server. -->
+  <p class="startup-help">To see the store, double-click “Start Treasury” in the project folder.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header" id="header">
+    <a class="brand" href="/" aria-label="Treasury by Mihlali Ndamase, home">
+      <span class="brand-name">Treasury.<small>By Mihlali Ndamase</small></span>
+      <img class="brand-mark" src="/assets/treasury-logo.svg" alt="" width="33" height="48">
+    </a>
+    <nav aria-label="Main">
+      <a href="/gowns?mode=buy" data-nav="buy">Gowns</a>
+      <a href="/gowns?mode=rent" data-nav="rent">Rentals</a>
+      <a href="/bag" data-nav="bag">Bag<span id="bag-count"></span></a>
+    </nav>
+    <a class="button button-green" href="/book-a-fitting">Book a fitting</a>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <noscript><p class="page">Please turn on JavaScript to browse the gowns, or visit us at The Marc, 129 Rivonia Road, Sandton.</p></noscript>
+  <footer class="footer">
+    <div class="brand"><span class="brand-name">Treasury.<small>By Mihlali Ndamase</small></span></div>
+    <nav aria-label="Footer">
+      <a href="/gowns?mode=buy">Gowns</a>
+      <a href="/gowns?mode=rent">Rentals</a>
+      <a href="/book-a-fitting">Book a fitting</a>
+    </nav>
+    <address>The Marc, 129 Rivonia Road, Sandton<br>Mon to Fri 9:00 to 18:00<br>Sat 9:00 to 15:00</address>
+    <div class="footer-note"><button class="link" data-dialog="privacy">Privacy notice</button></div>
+  </footer>
+  <section class="consent" id="consent" aria-label="Visit counting" hidden>
+    <p>May we count your visit and the gowns you view? The counts are never linked to you. <button class="link" data-dialog="privacy">Privacy notice</button></p>
+    <div class="consent-choices">
+      <button class="button button-line" data-consent="declined">Decline</button>
+      <button class="button button-line" data-consent="accepted">Accept</button>
+    </div>
+  </section>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title"></h2>
+    <p></p>
+    <form method="dialog"><button class="button button-green">Close</button></form>
+  </dialog>
+</body>
+</html>

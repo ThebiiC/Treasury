@@ -1,0 +1,13 @@
+{
+  "name": "treasury-store",
+  "version": "1.0.0",
+  "description": "Treasury by Mihlali Ndamase: evening gowns to buy or rent, with fitting bookings.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

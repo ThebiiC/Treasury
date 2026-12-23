@@ -3,7 +3,7 @@ import { localDate, slotStart } from '../public/js/shared/slots.js';
 import { instagramReport } from './instagram.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const KEEP_DAYS = 30;
+export const KEEP_DAYS = 30;
 const SHOPS = ['treasury', 'rentals'];
 const PAGES = ['home', 'gowns', 'gown', 'bag', 'fitting', 'booked'];
 
@@ -19,21 +19,24 @@ export function isActivity(event) {
   return Boolean(event) && Object.hasOwn(kinds, event.type) && kinds[event.type].accepts(event.value) && SHOPS.includes(event.shop);
 }
 
-/** Adds one to a daily count. No personal details are kept. */
-export function countActivity(data, { type, value, shop }, now) {
-  const oldest = localDate(now - KEEP_DAYS * DAY_MS);
-  for (const date of Object.keys(data.activity)) if (date < oldest) delete data.activity[date];
-
-  const day = (data.activity[localDate(now)] ??= { visits: 0 });
-  if (type === 'visit') day.visits += 1;
-  const list = ((day[shop] ??= {})[kinds[type].list] ??= {});
-  list[value] = (list[value] ?? 0) + 1;
+/** The daily counts an event adds one to, such as "rentals|gowns|red-velvet". No personal details are kept. */
+export function activityNames({ type, value, shop }) {
+  const name = `${shop}|${kinds[type].list}|${value}`;
+  return type === 'visit' ? ['visits', name] : [name];
 }
 
+/** The dates the owner view covers, oldest first. */
+export const summaryDates = (now) => Array.from({ length: KEEP_DAYS }, (_, index) => localDate(now - (KEEP_DAYS - 1 - index) * DAY_MS));
+
 function ranked(days, shop, list) {
+  const start = `${shop}|${list}|`;
   const totals = {};
   for (const day of days) {
-    for (const [name, count] of Object.entries(day[shop]?.[list] ?? {})) totals[name] = (totals[name] ?? 0) + count;
+    for (const [key, count] of Object.entries(day)) {
+      if (!key.startsWith(start)) continue;
+      const name = key.slice(start.length);
+      totals[name] = (totals[name] ?? 0) + count;
+    }
   }
   return Object.entries(totals).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
 }
@@ -49,21 +52,19 @@ function shopReport(days, shop) {
   };
 }
 
-/** Everything the owner view shows. */
-export function ownerSummary({ bookings, activity }, now) {
+/** Everything the owner view shows. days holds the counts for each of the dates. */
+export function ownerSummary({ bookings, dates, days }, now) {
   const today = localDate(now);
   const bookedToday = bookings.filter((booking) => localDate(Date.parse(booking.createdAt)) === today);
-  const dates = Array.from({ length: KEEP_DAYS }, (_, index) => localDate(now - (KEEP_DAYS - 1 - index) * DAY_MS));
-  const days = dates.map((date) => activity[date]).filter(Boolean);
   return {
     today: {
-      visitors: activity[today]?.visits ?? 0,
+      visitors: days.at(-1).visits ?? 0,
       fittings: bookedToday.length,
       buying: bookedToday.filter((booking) => booking.reason === 'buy').length,
       renting: bookedToday.filter((booking) => booking.reason === 'rent').length,
     },
     upcoming: bookings.filter((booking) => slotStart(booking.slot) > now).sort((a, b) => a.slot.localeCompare(b.slot)),
-    visits: dates.map((date) => ({ date, count: activity[date]?.visits ?? 0 })),
+    visits: dates.map((date, index) => ({ date, count: days[index].visits ?? 0 })),
     shops: Object.fromEntries(SHOPS.map((shop) => [shop, shopReport(days, shop)])),
     instagram: instagramReport(),
   };

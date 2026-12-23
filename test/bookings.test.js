@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Storage } from '../server/storage.js';
+import { FileStorage } from '../server/file-storage.js';
 import { fitting, startStore } from './helpers.js';
 
 test('a fitting is saved, survives a restart and closes its time', async (t) => {
@@ -11,7 +11,7 @@ test('a fitting is saved, survives a restart and closes its time', async (t) => 
   assert.match(booking.reference, /^TR-[A-Z2-9]{6}$/);
   assert.equal(booking.email, undefined);
 
-  const [saved] = new Storage(file).data.bookings;
+  const [saved] = await new FileStorage(file).bookings();
   assert.equal(saved.reference, booking.reference);
   assert.equal(saved.name, 'Thandi Example');
   assert.equal(saved.email, 'customer@example.com');
@@ -28,7 +28,7 @@ test('two people cannot book the same time', async (t) => {
   const { post, storage } = await startStore(t);
   const responses = await Promise.all([post('/api/bookings', fitting()), post('/api/bookings', fitting({ email: 'other@example.com' }))]);
   assert.deepEqual(responses.map(({ status }) => status).sort(), [201, 409]);
-  assert.equal(storage.data.bookings.length, 1);
+  assert.equal((await storage.bookings()).length, 1);
 });
 
 test('a rental needs an event on or after the fitting', async (t) => {
@@ -64,5 +64,5 @@ test('incomplete or unknown details are refused', async (t) => {
     assert.deepEqual(Object.keys((await response.json()).fields), [field]);
   }
   assert.equal((await post('/api/bookings', null)).status, 409);
-  assert.equal(storage.data.bookings.length, 0);
+  assert.equal((await storage.bookings()).length, 0);
 });

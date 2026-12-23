@@ -4,10 +4,9 @@ import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp } from './app.js';
-import { createNotifier } from './booking-emails.js';
-import { sendMail } from './mail.js';
-import { store } from '../public/js/shared/store.js';
-import { Storage } from './storage.js';
+import { notifierFrom } from './booking-emails.js';
+import { FileStorage } from './file-storage.js';
+import { serveStatic } from './static.js';
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url));
 const envFile = resolve(projectRoot, '.env');
@@ -16,18 +15,10 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || '127.0.0.1';
 const address = `http://localhost:${port}`;
-const storage = new Storage(resolve(projectRoot, process.env.DATA_FILE || 'data/store.json'));
+const storage = new FileStorage(resolve(projectRoot, process.env.DATA_FILE || 'data/store.json'));
 
-/** Booking emails stay off until the company's address and password are in .env. */
-function bookingNotifier() {
-  const { EMAIL_ADDRESS: address, EMAIL_PASSWORD: password, EMAIL_HOST: mailHost, EMAIL_PORT: mailPort } = process.env;
-  if (!address || !password) return null;
-  const account = { host: mailHost || 'smtp.gmail.com', port: Number(mailPort || 465), address, password, name: store.name };
-  return createNotifier({ address, send: (email) => sendMail(account, email) });
-}
-
-const notify = bookingNotifier();
-const server = createServer(createApp({ storage, ownerPassword: process.env.OWNER_PASSWORD, notify }));
+const notify = notifierFrom(process.env);
+const server = createServer(createApp({ storage, ownerPassword: process.env.OWNER_PASSWORD, notify, serveFile: serveStatic }));
 
 /** "Start Treasury.cmd" passes --open to show the store in the browser. */
 function openBrowser() {

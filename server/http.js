@@ -30,16 +30,3 @@ export async function readJson(request) {
     throw new HttpError(400, 'That request could not be read.');
   }
 }
-
-/** Returns a function that throws once a caller goes over the limit within the time window. */
-export function createLimiter(limit, windowMs, now) {
-  const callers = new Map();
-  return (caller) => {
-    const time = now();
-    for (const [key, entry] of callers) if (entry.until <= time) callers.delete(key);
-    const entry = callers.get(caller) ?? { count: 0, until: time + windowMs };
-    entry.count += 1;
-    callers.set(caller, entry);
-    if (entry.count > limit) throw new HttpError(429, 'Too many attempts. Please try again later.');
-  };
-}

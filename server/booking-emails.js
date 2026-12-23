@@ -1,6 +1,7 @@
 import { findGown } from '../public/js/shared/catalogue.js';
 import { formatDate, formatSlot } from '../public/js/shared/slots.js';
 import { store } from '../public/js/shared/store.js';
+import { sendMail } from './mail.js';
 
 function details(booking) {
   const gown = findGown(booking.gown);
@@ -30,8 +31,23 @@ export function bookingEmails(booking, companyAddress) {
   ];
 }
 
-/** Returns a function that emails both sides. A failed email is logged and never affects the booking. */
+/**
+ * Returns a function that emails both sides and says whether the customer's email was accepted.
+ * A failed email is logged and never affects the booking.
+ */
 export function createNotifier({ address, send }) {
-  return (booking) => Promise.all(bookingEmails(booking, address).map((email) =>
-    send(email).catch((error) => console.error(`An email about booking ${booking.reference} was not sent. ${error.message}`))));
+  return async (booking) => {
+    const results = await Promise.all(bookingEmails(booking, address).map((email) => send(email).then(() => true, (error) => {
+      console.error(`An email about booking ${booking.reference} was not sent. ${error.message}`);
+      return false;
+    })));
+    return results[0];
+  };
+}
+
+/** Booking emails stay off (null) until the company's address and password are set. */
+export function notifierFrom({ EMAIL_ADDRESS: address, EMAIL_PASSWORD: password, EMAIL_HOST: host, EMAIL_PORT: port }) {
+  if (!address || !password) return null;
+  const account = { host: host || 'smtp.gmail.com', port: Number(port || 465), address, password, name: store.name };
+  return createNotifier({ address, send: (email) => sendMail(account, email) });
 }

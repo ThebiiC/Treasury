@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { createInterface } from 'node:readline';
 import { connect as connectTls } from 'node:tls';
 
-const TIMEOUT_MS = 20_000;
+const TIMEOUT_MS = 10_000;
 const base64 = (text) => Buffer.from(text, 'utf8').toString('base64');
 const encodeHeader = (text) => `=?UTF-8?B?${base64(text)}?=`;
 

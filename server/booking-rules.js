@@ -6,6 +6,8 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME = /^\p{L}(?:[\p{L}\p{M}'’ -]|\.(?= |$))*$/u;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+export const SLOT_TAKEN = 'That fitting time is no longer open. Choose another time.';
+
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
 const isDate = (value) => DATE.test(value) && !Number.isNaN(Date.parse(value));
 
@@ -24,7 +26,7 @@ export function checkBooking(input, { openSlots, now }) {
     phone: text(source.phone).replace(/[\s()-]/g, ''),
   };
 
-  if (!openSlots.includes(booking.slot)) errors.slot = 'That fitting time is no longer open. Choose another time.';
+  if (!openSlots.includes(booking.slot)) errors.slot = SLOT_TAKEN;
   if (!['buy', 'rent'].includes(booking.reason)) errors.reason = 'Choose whether you want to buy or rent.';
   if (booking.name.length > 80 || !NAME.test(booking.name)) errors.name = 'Enter your name, using letters only.';
   if (booking.email.length > 254 || !EMAIL.test(booking.email)) errors.email = 'Enter a full email address, such as you@example.com.';

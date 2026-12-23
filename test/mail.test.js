@@ -65,7 +65,7 @@ test('only the company email holds the customer contact details', () => {
 
 test('a saved booking is passed on once, and a refused one never is', async (t) => {
   const notified = [];
-  const { post } = await startStore(t, { notify: (booking) => notified.push(booking) });
+  const { post } = await startStore(t, { notify: async (booking) => Boolean(notified.push(booking)) });
   const { booking } = await (await post('/api/bookings', fitting())).json();
   assert.equal(booking.emailed, true);
   await post('/api/bookings', fitting());

@@ -43,7 +43,7 @@ export function bookedPage() {
       <section class="message">
         <svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg>
         <h1>Fitting booked</h1>
-        <p>We look forward to seeing you. ${booking.emailed && 'We are emailing these details to you. '}Keep your reference in case you need to contact us.</p>
+        <p>We look forward to seeing you. ${booking.emailed && 'We have emailed these details to you. '}Keep your reference in case you need to contact us.</p>
         <dl class="summary">${details.map(([term, value]) => html`<div><dt>${term}</dt><dd>${value}</dd></div>`)}</dl>
         <div class="actions-row">
           <button class="button button-green" data-calendar>Add to calendar</button>

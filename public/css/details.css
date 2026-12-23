@@ -1,0 +1,237 @@
+/* Gown, bag, fitting and message pages */
+
+.split {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  align-items: start;
+  /* photos start at the top of the page, behind the floating bar */
+  margin-top: calc(-1*var(--header-space));
+}
+
+.photo {
+  margin: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 620px;
+  background: var(--sage);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a soft shade at the top keeps the name and links readable on a full photo */
+.photo:not(.photo-mounted)::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(1.6*var(--header-space));
+  background: linear-gradient(rgba(11, 53, 34, 0.85), rgba(11, 53, 34, 0.7) 45%, transparent);
+}
+
+.photo-mounted {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--header-space) + 8px) clamp(24px, 3.5vw, 56px) clamp(24px, 3vw, 40px);
+}
+
+.photo-mounted > img {
+  flex: 1 1 0;
+  min-height: 0;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.thumbnails {
+  display: flex;
+  gap: 10px;
+}
+
+.thumbnails button {
+  width: 48px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.35s var(--ease);
+}
+
+.thumbnails button:hover,
+.thumbnails button[aria-pressed="true"] {
+  opacity: 1;
+}
+
+.thumbnails button[aria-pressed="true"] {
+  box-shadow: 0 6px 0 -4px var(--sage), 0 8px 0 -4px var(--cream);
+}
+
+.thumbnails :focus-visible,
+.thumbnails button:focus-visible {
+  outline-color: var(--cream);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 640px;
+  padding: calc(var(--header-space) + clamp(24px, 3vw, 48px)) var(--gutter) var(--space) clamp(24px, 5vw, 80px);
+}
+
+.price {
+  font-size: var(--size-lead);
+  color: var(--sage);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* gown name with its save button */
+.name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.name-row .save {
+  background: var(--tint);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 32px;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.block h2 {
+  font-size: var(--size-title-3);
+}
+
+.extras {
+  display: flex;
+  gap: 32px;
+}
+
+.extras figure {
+  margin: 0;
+  font-size: var(--size-small);
+}
+
+.extras img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.back {
+  margin: -16px 0 -8px;
+}
+
+.message {
+  max-width: calc(720px + 2*var(--gutter));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: flex-start;
+  min-height: 70vh;
+  justify-content: center;
+  padding: clamp(56px, 6vw, 88px) var(--gutter);
+}
+
+.tick {
+  width: 56px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.tick circle,
+.tick path {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: draw 1.4s var(--ease) forwards;
+}
+
+.tick path {
+  animation-delay: 0.35s;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.summary {
+  width: 100%;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary dt {
+  color: var(--sage);
+}
+
+.summary dd {
+  margin: 0;
+  text-align: right;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 899px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photo {
+    position: relative;
+    height: calc(66vh + var(--header-space));
+    min-height: calc(420px + var(--header-space));
+  }
+
+  .details {
+    max-width: none;
+    padding: 36px var(--gutter) 72px;
+  }
+}

@@ -1,0 +1,258 @@
+/* Owner view */
+
+.analytics {
+  margin-top: 88px;
+}
+
+.analytics .toggle {
+  max-width: 480px;
+  margin: 72px 0 48px;
+}
+
+.analytics h3 {
+  font-size: var(--size-lead);
+  margin-bottom: 20px;
+}
+
+.insight {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px clamp(40px, 7vw, 96px);
+  margin: 40px 0 48px;
+}
+
+/* visits on each day */
+.chart-reading {
+  margin-bottom: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart {
+  margin-bottom: 32px;
+  color: var(--sage);
+  font-size: var(--size-small);
+}
+
+.chart-top {
+  display: block;
+  border-bottom: 1px solid var(--line);
+}
+
+.columns {
+  display: flex;
+  height: 180px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.columns > div {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.columns i {
+  width: calc(100% - 2px);
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: var(--green);
+}
+
+.columns:hover > div:not(:hover) i {
+  opacity: 0.45;
+}
+
+.chart-dates {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.analytics table {
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 20px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics th,
+.analytics td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+}
+
+.analytics th:last-child,
+.analytics td:last-child {
+  text-align: right;
+}
+
+.sample {
+  max-width: none;
+  padding: 14px 18px;
+  border: 1px solid var(--line-strong);
+}
+
+.sample strong,
+.posts b {
+  font-weight: 400;
+}
+
+.posts {
+  list-style: none;
+  margin: 0 0 56px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.posts li {
+  display: grid;
+  grid-template-columns: 64px 1fr 130px 110px;
+  gap: 4px 24px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.posts img {
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.posts i {
+  display: block;
+  height: 8px;
+  margin-top: 10px;
+  border-radius: 0 4px 4px 0;
+  background: var(--green);
+}
+
+.posts p {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bars {
+  list-style: none;
+  margin: 0 0 48px;
+  padding: 0;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  margin-bottom: 20px;
+}
+
+.bars b {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.bars i {
+  grid-column: 1/-1;
+  height: 8px;
+  border-radius: 0 4px 4px 0;
+  background: var(--green);
+}
+
+.owner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.owner h2 {
+  font-size: var(--size-title-3);
+  margin-bottom: 20px;
+}
+
+.owner .summary {
+  margin: 40px 0 72px;
+}
+
+.summary-large dd {
+  font-size: var(--size-title-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sign-in {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.sign-in label {
+  width: 100%;
+}
+
+/* calendar beside the list of fittings */
+.diary:has(.month) {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 32px 56px;
+  align-items: start;
+}
+
+.diary .fittings li {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fittings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.fittings li {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1.4fr;
+  gap: 8px 32px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fittings .button {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+.fittings p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 899px) {
+  .insight,
+  .diary:has(.month),
+  .fittings li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .posts li {
+    grid-template-columns: 64px 1fr 1fr;
+    gap: 6px 16px;
+  }
+
+  .posts img {
+    grid-row: span 2;
+  }
+
+  .posts div {
+    grid-column: 2/-1;
+  }
+
+  .posts p {
+    text-align: left;
+  }
+}

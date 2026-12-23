@@ -1,0 +1,409 @@
+/* Buttons, links, switches, choices and form fields */
+
+/* every button gives slightly when pressed */
+button,
+.button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.button:active,
+.toggle button:active,
+.choices button:not(:disabled):active,
+.month button:not(:disabled):active,
+.save:active,
+.clip-button:active {
+  scale: 0.96;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--pill);
+  font: 400 var(--size-text) var(--font);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), scale 0.3s var(--ease);
+}
+
+.button-green {
+  background: var(--green);
+  color: var(--cream);
+}
+
+.button-green:hover {
+  background: #11694A;
+}
+
+.button-cream {
+  background: var(--cream);
+  color: var(--forest);
+}
+
+.button-cream:hover {
+  background: #E9E5DC;
+}
+
+/* an action inside a list */
+.button-small {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: var(--size-small);
+}
+
+/* second choice beside a green button */
+.button-line {
+  background: var(--tint);
+  color: var(--green);
+}
+
+.button-line:hover {
+  background: var(--tint-strong);
+}
+
+.button-wide {
+  width: 100%;
+}
+
+.link {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  font: inherit;
+  font-size: var(--size-small);
+  color: var(--green);
+  text-decoration: none;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* a small arrow, which screen readers skip */
+.link:not(.back, [data-remove], [data-all])::after {
+  content: '\203A' / '';
+  margin-left: 6px;
+}
+
+.back::before {
+  content: '\2039' / '';
+  margin-right: 6px;
+}
+
+/* segmented switch: a raised pill slides to the chosen option */
+.toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), 1fr);
+  padding: 3px;
+  border-radius: var(--pill);
+  background: var(--tint);
+}
+
+.toggle .toggle-line {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc((100% - 6px)/var(--count));
+  border-radius: var(--pill);
+  background: #FFFDFA;
+  box-shadow: 0 1px 2px rgba(11, 53, 34, 0.12), 0 3px 8px rgba(11, 53, 34, 0.1);
+  transform: translateX(calc(var(--index)*100%));
+  transition: transform 0.45s var(--ease);
+}
+
+.toggle button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--pill);
+  background: none;
+  font: inherit;
+  color: var(--sage);
+  cursor: pointer;
+  transition: color 0.3s var(--ease), scale 0.3s var(--ease);
+}
+
+.toggle button:hover {
+  color: var(--ink);
+}
+
+.toggle button[aria-pressed="true"] {
+  color: var(--green);
+}
+
+/* sizes, times and filters */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choices button {
+  min-height: 44px;
+  min-width: 56px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--tint);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), scale 0.3s var(--ease);
+}
+
+.choices button:hover {
+  background: var(--tint-strong);
+}
+
+.choices button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--cream);
+}
+
+/* a time that is already booked */
+.choices button:disabled {
+  background: none;
+  color: var(--sage);
+  text-decoration: line-through;
+  cursor: default;
+}
+
+label,
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--size-small);
+}
+
+input {
+  min-height: 52px;
+  width: 100%;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: transparent;
+  font: var(--size-text) var(--font);
+  color: var(--ink);
+}
+
+input::placeholder {
+  color: var(--sage);
+  opacity: 1;
+}
+
+input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: -1px;
+}
+
+details {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 52px;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* arrow that turns over when the section opens */
+summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  margin: -4px 4px 0;
+  border: solid var(--green);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  transition: rotate 0.4s var(--ease), margin 0.4s var(--ease);
+}
+
+details[open] summary::after {
+  margin-top: 6px;
+  rotate: 225deg;
+}
+
+details p {
+  padding-bottom: 20px;
+}
+
+/* sections open and close by height instead of jumping */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.5s var(--ease), content-visibility 0.5s allow-discrete;
+}
+
+details[open]::details-content {
+  height: auto;
+}
+
+.expand {
+  min-height: 0;
+  flex-shrink: 0;
+  overflow: clip;
+  overflow-clip-margin: 6px;
+  transition: height 0.5s var(--ease), margin 0.5s var(--ease), opacity 0.4s var(--ease), display 0.5s allow-discrete;
+}
+
+.expand[hidden] {
+  height: 0;
+  margin-top: -24px;
+  opacity: 0;
+}
+
+/* only after the switch is used, not when the page first opens */
+@starting-style {
+  .toggle[data-used] ~ .expand {
+    height: 0;
+    margin-top: -24px;
+    opacity: 0;
+  }
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.slots {
+  min-height: 48px;
+}
+
+.block .toggle {
+  width: 100%;
+}
+
+/* month calendar: round days, with the chosen one filled */
+.month {
+  width: 100%;
+  max-width: 400px;
+}
+
+.month-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.month-head span {
+  flex: 1;
+  color: var(--ink);
+  font-size: var(--size-lead);
+}
+
+.month button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 44px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font: var(--size-text) var(--font);
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), scale 0.3s var(--ease);
+}
+
+.month-head button {
+  width: 44px;
+  color: var(--green);
+}
+
+.month-head svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.month-days,
+.month-dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+  gap: 4px;
+}
+
+.month-days {
+  margin-bottom: 4px;
+  color: var(--sage);
+  font-size: var(--size-small);
+}
+
+.month button:not(:disabled):hover {
+  background: var(--tint-strong);
+}
+
+.month button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.month-dates .is-today {
+  color: var(--green);
+  box-shadow: inset 0 0 0 1.5px var(--green);
+}
+
+.month .is-full {
+  color: var(--sage);
+  text-decoration: line-through;
+}
+
+.month-dates button[aria-pressed="true"],
+.month-dates button[aria-pressed="true"]:hover {
+  background: var(--green);
+  color: var(--cream);
+}
+
+/* how many fittings a day has, in the owner view */
+.month-dates button:has(i) {
+  background: var(--tint);
+  padding-bottom: 8px;
+}
+
+.month-dates i {
+  position: absolute;
+  bottom: 5px;
+  font: 400 12px/1 var(--font);
+}
+
+.times {
+  margin-top: 20px;
+}
+
+.times .choices {
+  margin-top: 8px;
+}
+

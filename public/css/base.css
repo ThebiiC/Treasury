@@ -1,0 +1,170 @@
+/* Tokens, resets and shared text styles */
+
+:root {
+  --cream: #FBF6F0;
+  --green: #0C5537;
+  --forest: #0B3522;
+  --sage: #53685C;
+  --ink: #121212;
+  --line: rgba(12, 85, 55, 0.15);
+  --line-strong: rgba(12, 85, 55, 0.5);
+  /* quiet fills for buttons and switches, and the full rounding every button shares */
+  --tint: rgba(12, 85, 55, 0.08);
+  --tint-strong: rgba(12, 85, 55, 0.14);
+  --pill: 980px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --glide: cubic-bezier(0.65, 0, 0.15, 1);
+  /* one font for the whole store. Only the logo has its own, in header.css */
+  --font: 'Tenor Sans', Optima, Candara, sans-serif;
+  /* every text size in the store */
+  --size-small: 15px;
+  --size-text: 16px;
+  --size-lead: 18px;
+  --size-title-3: 22px;
+  --size-title-2: clamp(26px, 2.6vw, 36px);
+  --size-title-1: clamp(32px, 3.4vw, 46px);
+  --size-display: clamp(40px, 5.2vw, 76px);
+  --gutter: clamp(20px, 4vw, 64px);
+  --space: clamp(72px, 9vw, 136px);
+  /* the bar floats --header-gap from the edges; --header-space is the room kept for it */
+  --header-gap: 16px;
+  /* --island runs from 0 (top of the page, no bar) to 1 (full bar). Set in components/header.js.
+     The outline is drawn first, then --glass fills it in */
+  --island: 0;
+  --glass: clamp(0, (var(--island) - 0.45)/0.55, 1);
+  --header-blur: blur(calc(12px*var(--glass)));
+  --header-height: 108px;
+  --header-height-folded: 68px;
+  --header-space: calc(var(--header-height) + 2*var(--header-gap));
+  --brand-size: clamp(38px, 4.4vw, 56px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* keeps focused items clear of the floating bar */
+html {
+  scroll-padding-top: calc(var(--header-height-folded) + 2*var(--header-gap));
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: var(--size-text)/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--green);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--size-title-1);
+}
+
+h2 {
+  font-size: var(--size-title-2);
+}
+
+h3 {
+  font-size: var(--size-title-3);
+}
+
+p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+main {
+  min-height: 70vh;
+}
+
+main:focus,
+h1:focus {
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 20;
+  background: var(--cream);
+  padding: 8px 16px;
+}
+
+.small {
+  font-size: var(--size-small);
+  color: var(--sage);
+}
+
+.section {
+  padding: var(--space) var(--gutter);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 32px;
+  margin-bottom: 40px;
+}
+
+.page {
+  padding: clamp(40px, 5vw, 72px) var(--gutter) var(--space);
+}
+
+.startup-help {
+  display: none;
+}
+
+.error {
+  color: #8C1C13;
+  font-size: var(--size-small);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 620px) {
+  :root {
+    --header-gap: 12px;
+    --header-height: 124px;
+    --header-height-folded: 60px;
+    --brand-size: clamp(25px, calc(8.8vw - 2px), 36px);
+  }
+}
